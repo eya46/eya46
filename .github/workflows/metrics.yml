@@ -4,24 +4,22 @@ on:
   schedule:
     - cron: "22 0 * * *"
   workflow_dispatch:
+
+concurrency: profile-${{ github.ref }}
+
 jobs:
   github-metrics:
-    runs-on: ubuntu-latest
+    # The v3.34 action's expr version check selects the beta image on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: lowlighter/metrics@latest
+      - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           filename: show.svg
           token: ${{ secrets.GH_TOKEN }}
-
+          plugins_errors_fatal: yes
           plugin_languages: yes
           plugin_languages_indepth: yes
-        #   plugin_languages_threshold: 1%
           plugin_languages_details: percentage
-
-          plugin_activity: False
-          # plugin_activity_visibility: public
-          # plugin_activity_filter: issue,pr,release,fork
-          # plugin_activity_limit: 10
-
